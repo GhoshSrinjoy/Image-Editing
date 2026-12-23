@@ -276,6 +276,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
   overflow: hidden;
 }
 .status .muted { margin-left: auto; overflow: hidden; text-overflow: ellipsis; }
+.status .author { flex: none; color: inherit; text-underline-offset: 2px; }
 
 .toast {
   position: fixed;
@@ -299,4 +300,5 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
   .layout { grid-template-columns: 1fr; grid-template-rows: minmax(260px, 1fr) minmax(0, 45vh); }
   .panel { border-left: 0; border-top: 1px solid var(--line); }
   .status .muted { display: none; }
+  .status .author { margin-left: auto; }
 }
