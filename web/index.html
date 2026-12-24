@@ -4,15 +4,52 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Background Remover With No Upload: imgedit</title>
-  <meta name="description" content="Remove backgrounds, invert, adjust, transform and convert images in your browser. Nothing is uploaded.">
+  <meta name="description" content="Remove the background from a photo for free, without uploading it. Keeps hair and fur, saves a transparent PNG, and does whole batches in your browser.">
+  <meta name="author" content="Srinjoy Ghosh">
   <link rel="canonical" href="https://ghoshsrinjoy.github.io/Image-Editing/">
   <meta property="og:title" content="Background Remover With No Upload: imgedit">
-  <meta property="og:description" content="Remove backgrounds, invert, adjust, transform and convert images in your browser. Nothing is uploaded.">
+  <meta property="og:description" content="Remove the background from a photo for free. It happens in your browser, so your images stay on your device.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ghoshsrinjoy.github.io/Image-Editing/">
-  <meta property="og:image" content="https://ghoshsrinjoy.github.io/assets/og-image.png">
+  <meta property="og:image" content="https://ghoshsrinjoy.github.io/Image-Editing/assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A cat on grass, and the same cat cut out with its whiskers intact">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="light dark">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "imgedit: background remover with no upload",
+    "url": "https://ghoshsrinjoy.github.io/Image-Editing/",
+    "description": "Removes image backgrounds and edits, resizes and converts pictures in the browser. The images stay on the device.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "A current browser. WebGPU makes it faster and unlocks the sharpest model.",
+    "image": "https://ghoshsrinjoy.github.io/Image-Editing/assets/preview.jpg",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    },
+    "featureList": [
+      "Background removal",
+      "Transparent PNG and WebP export",
+      "New background: colour, blur or image",
+      "Batch processing into a ZIP",
+      "Crop, resize, adjust and convert"
+    ],
+    "author": {
+      "@type": "Person",
+      "@id": "https://ghoshsrinjoy.github.io/#person",
+      "name": "Srinjoy Ghosh",
+      "url": "https://ghoshsrinjoy.github.io/"
+    },
+    "datePublished": "2026-10-11",
+    "dateModified": "2026-12-24"
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233b6cf6'/%3E%3Cpath d='M8 22l5-6 4 4 3-3 4 5z' fill='white'/%3E%3Ccircle cx='21' cy='11' r='3' fill='white'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
@@ -25,6 +62,7 @@
   </script>
 </head>
 <body>
+  <div class="app">
   <header class="topbar">
     <div class="brand">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M8 22l5-6 4 4 3-3 4 5z"/><circle cx="21" cy="11" r="3"/></svg>
@@ -48,9 +86,9 @@
       <div id="drop" class="drop">
         <div class="drop-inner">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v24M14 20l10 10 10-10M8 36v6h32v-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h1>Drop an image here</h1>
-          <p>or <label class="link"><input id="file2" type="file" accept="image/*,.qoi,.tga,.psd,.hdr,.ppm,.pgm,.pnm,.pam" hidden>choose a file</label>, or paste with Ctrl+V</p>
-          <p class="muted">Background removal, invert, adjustments, crop, resize and conversion — all on your device.</p>
+          <h1>Background remover with no upload</h1>
+          <p class="lead">Drop an image here, <label class="link"><input id="file2" type="file" accept="image/*,.qoi,.tga,.psd,.hdr,.ppm,.pgm,.pnm,.pam" hidden>choose a file</label>, or paste it with Ctrl+V.</p>
+          <p class="muted">Free, and your images stay on your device. Crops, resizes, adjusts and converts too.</p>
           <button id="sample" class="btn">Try a sample</button>
         </div>
       </div>
@@ -217,8 +255,71 @@
     <span id="info">No image</span>
     <span id="engine"></span>
     <span class="muted">Runs locally — your images never leave this device.</span>
+    <a class="author" href="#about">How it works</a>
     <a class="author" href="https://ghoshsrinjoy.github.io/">More by Srinjoy Ghosh</a>
   </footer>
+  </div>
+
+  <article class="about" id="about">
+    <p class="lead">This page removes the background from a photo and does the usual edits around it: crop, resize, adjust and convert. It’s free, needs no account, and your images never leave your device.</p>
+    <p class="by">By <a href="https://ghoshsrinjoy.github.io/">Srinjoy Ghosh</a>. Updated <time datetime="2026-12-24">December 24, 2026</time>.</p>
+
+    <figure class="wide-figure">
+      <div class="pair">
+        <img src="assets/cat-before.webp" width="1000" height="667" loading="lazy" alt="A grey cat lying on grass">
+        <img class="cut" src="assets/cat-best.webp" width="1000" height="667" loading="lazy" alt="The same cat without the grass, with its whiskers intact">
+      </div>
+      <figcaption>The sample photo before and after, with the Best model.</figcaption>
+    </figure>
+
+    <h2>How to remove the background from an image</h2>
+    <ol>
+      <li>Drop an image on the page, choose a file, or paste it with Ctrl+V.</li>
+      <li>Press <strong>Remove background</strong>. The first time, your browser downloads the model, which can take a minute.</li>
+      <li>If an edge looks wrong, move <strong>Shrink / grow</strong> or <strong>Feather</strong>, or try another model.</li>
+      <li>Leave it transparent, or choose a colour, a blurred background or another image.</li>
+      <li>Press <strong>Download</strong>. PNG and WebP keep the transparency.</li>
+    </ol>
+
+    <h2>Which model should I use?</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>In the panel</th><th>Good for</th><th class="n">Download, once</th></tr></thead>
+      <tbody>
+        <tr><th>Best</th><td>Hair, fur and fine detail. Needs WebGPU.</td><td class="n">115 MB</td></tr>
+        <tr><th>Balanced</th><td>Whole subjects, in any browser</td><td class="n">99 or 192 MB</td></tr>
+        <tr><th>Portrait</th><td>People</td><td class="n">7 to 26 MB</td></tr>
+        <tr><th>Fast</th><td>A quick try with a simple photo</td><td class="n">5 MB</td></tr>
+        <tr><th>Remove plain background</th><td>Scans, logos and studio shots</td><td class="n">nothing</td></tr>
+      </tbody>
+    </table></div>
+    <p>WebGPU lets a website calculate on your graphics card. Where it’s missing, the page uses Balanced instead of Best. The size matters, as the same photo shows:</p>
+    <figure class="wide-figure">
+      <div class="pair">
+        <img class="cut" src="assets/cat-fast.webp" width="1000" height="667" loading="lazy" alt="Cut-out with most of the cat’s body missing and see-through eyes">
+        <img class="cut" src="assets/cat-best.webp" width="1000" height="667" loading="lazy" alt="Cut-out with the whole cat">
+      </div>
+      <figcaption>Fast loses most of the body and makes the eyes see-through. Best keeps the whole cat.</figcaption>
+    </figure>
+
+    <h2>Questions people ask</h2>
+    <h3>Are my images uploaded?</h3>
+    <p>No. All the work happens in your browser. The page does load its software from cdn.jsdelivr.net and the models from huggingface.co. It counts visits with Google Analytics, which never gets an image.</p>
+    <h3>Is it free?</h3>
+    <p>Yes. There is no account, no watermark and no limit, and the result has the full size of your image. The <a href="https://github.com/GhoshSrinjoy/Image-Editing">code is open</a> under the MIT license.</p>
+    <h3>Can I remove the background from many images at once?</h3>
+    <p>Yes. Open <strong>Batch</strong> in the panel, tick <strong>Remove background</strong> and choose the files. You get them back as one ZIP file.</p>
+    <h3>What if it removes the wrong part?</h3>
+    <p>Try another model first, because each one sees a photo differently. <strong>Keep background, remove subject</strong> turns the result around. There is no brush for painting the outline by hand.</p>
+    <h3>Which files can it open and save?</h3>
+    <p>It opens every picture your browser can show, and also PSD, TGA, HDR, QOI and PNM. It saves PNG, JPEG, WebP, BMP, TGA, QOI and PPM, and AVIF where the browser can write it.</p>
+    <h3>Does it work offline?</h3>
+    <p>The <a href="https://github.com/GhoshSrinjoy/Image-Editing#command-line">command-line version</a> does, once its model is there. It uses the same code and also handles whole folders.</p>
+
+    <h2>How it works</h2>
+    <p>The model looks at a small copy of the photo and marks what belongs to the subject. A filter then fits that rough outline to the edges in the full-size photo. Last, the colours along the edge are calculated again, so that no halo of the old background stays.</p>
+    <p>The models are BiRefNet by Peng Zheng and colleagues (<a href="https://arxiv.org/abs/2401.03407">paper</a>), U²-Net by Xuebin Qin and colleagues (<a href="https://arxiv.org/abs/2005.09007">paper</a>) and MODNet by Zhanghan Ke and colleagues (<a href="https://arxiv.org/abs/2011.11961">paper</a>).</p>
+    <p class="more-links"><a href="https://ghoshsrinjoy.github.io/spaces/">More free playgrounds</a> <a href="https://github.com/GhoshSrinjoy/Image-Editing">Code on GitHub</a></p>
+  </article>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>
